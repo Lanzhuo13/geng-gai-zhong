@@ -1,0 +1,73 @@
+{
+  "file_paths": {
+    "default_input": "G:/备货单数据",
+    "type_config": "config/type_config.json",
+    "color_dict": "resources/color_dict.txt",
+    "output_directory": "outputs",
+    "logs_directory": "logs"
+  },
+  
+  "column_mappings": {
+    "data_cleaner": {
+      "宝贝名称": ["商品名称", "品名", "产品名称", "宝贝名称"],
+      "宝贝规格": ["规格", "型号", "尺寸", "商品规格", "宝贝规格"],
+      "数量": ["数量", "件数", "库存", "销量", "订单数量"]
+    },
+    "output_columns": ["类型", "颜色", "图案", "规格", "数量", "备注"]
+  },
+  
+  "type_rules": {
+    "短裤": ["短裤"],
+    "T恤": ["T恤"],
+    "速干T恤": ["速干+T恤"],
+    "无袖T恤": ["无袖+T恤"],
+    "速干T恤": ["速干+T恤"],
+    "T恤": ["T恤"],
+    "V领T恤": ["V领+T恤"],
+    "POLO衫": ["POLO衫"],
+    "连帽卫衣": ["连帽+卫衣"],
+    "卫衣": ["卫衣"],
+    "开衫卫衣": ["开衫+卫衣"],
+    "加绒卫衣": ["加绒+卫衣"]
+  },
+  
+  "color_rules": {
+    "俄罗斯蓝": ["520蓝", "215蓝"]
+  },
+  
+  "pattern_rules": {
+    "大象5673": ["大象587", "大象2643"],
+    "迷彩": ["迷彩", "丛林迷彩", "数码迷彩"]
+  },
+  
+  "quantity_extraction": {
+    "mode": "composite",
+    "allow_conflict": true,
+    "log_conflicts": true
+  },
+  
+  "excel_format": {
+    "horizontal_align": "center",
+    "auto_column_width": true,
+    "max_column_width": 50,
+    "header_font_bold": true,
+    "freeze_panes": "A2"
+  },
+  
+  "processing_settings": {
+    "chunk_size": 5000,
+    "max_workers": 4,
+    "batch_size": 10000
+  },
+  
+  "validation_rules": {
+    "required_columns": ["宝贝名称", "宝贝规格"],
+    "summary_keywords": ["汇总", "合计", "总计", "小计", "共", "total"],
+    "redundant_columns": ["总数量", "总计", "合计", "小计"]
+  },
+  
+  "spec_order": {
+    "enabled": true,
+    "order": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL"]
+  }
+}
