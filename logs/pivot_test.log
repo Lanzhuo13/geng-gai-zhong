@@ -1,0 +1,56 @@
+2025-10-27 03:32:42,454 - root - INFO - 配置中心初始化完成，已加载 10 个配置项
+2025-10-27 03:32:42,472 - pivot_test - INFO - 开始运行快速测试
+2025-10-27 03:32:42,473 - create_product_pivot - INFO - 初始化商品透视表生成器，基础目录：d:\桌面\商品信息智能解析系统\outputs
+2025-10-27 03:32:42,473 - create_product_pivot - INFO - 开始执行商品数据透视表生成流程
+2025-10-27 03:32:42,510 - create_product_pivot - INFO - 已定位文件：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:42,527 - create_product_pivot - INFO - 成功加载工作簿：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:42,530 - create_product_pivot - WARNING - 所有工作表都没有足够数据，使用第一个工作表：数据透视表
+2025-10-27 03:32:42,579 - create_product_pivot - INFO - 透视表已成功创建并保存到：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx（工作表：商品数据透视表）
+2025-10-27 03:32:42,580 - create_product_pivot - INFO - 商品数据透视表生成成功，已保存到：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:42,581 - pivot_test - INFO - 快速测试成功
+2025-10-27 03:32:57,925 - root - INFO - 配置中心初始化完成，已加载 10 个配置项
+2025-10-27 03:32:57,941 - pivot_test - INFO - 开始运行所有透视表生成测试
+2025-10-27 03:32:57,942 - create_product_pivot - INFO - 初始化商品透视表生成器，基础目录：d:\桌面\商品信息智能解析系统\outputs
+2025-10-27 03:32:57,942 - pivot_test - INFO - 测试环境准备完成
+2025-10-27 03:32:57,943 - pivot_test - INFO - 开始测试文件模式检测功能
+2025-10-27 03:32:57,987 - create_product_pivot - INFO - 已定位文件：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:57,988 - pivot_test - INFO - 文件模式检测测试通过：成功检测到文件 'd:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx'
+2025-10-27 03:32:57,989 - create_product_pivot - INFO - 初始化商品透视表生成器，基础目录：d:\桌面\商品信息智能解析系统\outputs
+2025-10-27 03:32:57,989 - pivot_test - INFO - 测试环境准备完成
+2025-10-27 03:32:57,990 - pivot_test - INFO - 开始测试自动查找最新文件的功能
+2025-10-27 03:32:57,990 - create_product_pivot - INFO - 开始执行商品数据透视表生成流程
+2025-10-27 03:32:58,032 - create_product_pivot - INFO - 已定位文件：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:58,065 - create_product_pivot - INFO - 成功加载工作簿：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:58,066 - create_product_pivot - WARNING - 所有工作表都没有足够数据，使用第一个工作表：数据透视表
+2025-10-27 03:32:58,066 - create_product_pivot - INFO - 删除已存在的透视表工作表：商品数据透视表
+2025-10-27 03:32:58,117 - create_product_pivot - INFO - 透视表已成功创建并保存到：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx（工作表：商品数据透视表）
+2025-10-27 03:32:58,118 - create_product_pivot - INFO - 商品数据透视表生成成功，已保存到：d:\桌面\商品信息智能解析系统\outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:32:58,119 - pivot_test - INFO - 自动查找最新文件测试通过：成功定位并生成透视表
+2025-10-27 03:32:58,120 - create_product_pivot - INFO - 初始化商品透视表生成器，基础目录：d:\桌面\商品信息智能解析系统\outputs
+2025-10-27 03:32:58,120 - pivot_test - INFO - 测试环境准备完成
+2025-10-27 03:32:58,120 - pivot_test - INFO - 开始测试指定文件的透视表生成功能
+2025-10-27 03:32:58,121 - pivot_test - WARNING - 测试文件目录不存在：d:\桌面\商品信息智能解析系统\test_files
+2025-10-27 03:32:58,121 - pivot_test - INFO - 尝试使用基础目录作为替代
+2025-10-27 03:32:58,124 - pivot_test - INFO - 使用测试文件：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:32:58,125 - create_product_pivot - INFO - 为指定文件创建透视表：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:32:58,134 - create_product_pivot - INFO - 成功加载工作簿：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:32:58,135 - create_product_pivot - INFO - 找到数据源工作表：Sheet1
+2025-10-27 03:32:58,205 - create_product_pivot - INFO - 透视表已成功创建并保存到：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx（工作表：商品数据透视表）
+2025-10-27 03:32:58,206 - pivot_test - INFO - 指定文件测试通过：透视表生成成功
+2025-10-27 03:32:58,207 - create_product_pivot - INFO - 初始化商品透视表生成器，基础目录：d:\桌面\商品信息智能解析系统\outputs
+2025-10-27 03:32:58,207 - pivot_test - INFO - 测试环境准备完成
+2025-10-27 03:32:58,208 - pivot_test - INFO - 开始测试工作表自动检测功能
+2025-10-27 03:32:58,223 - create_product_pivot - INFO - 成功加载工作簿：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:32:58,223 - create_product_pivot - INFO - 找到数据源工作表：Sheet1
+2025-10-27 03:32:58,223 - pivot_test - INFO - 工作表检测测试通过：成功检测到工作表 'Sheet1'
+2025-10-27 03:32:58,224 - pivot_test - INFO - 所有测试通过！
+2025-10-27 03:33:16,232 - root - INFO - 配置中心初始化完成，已加载 10 个配置项
+2025-10-27 03:33:16,250 - pivot_test - INFO - 开始运行单个文件测试，文件路径: None
+2025-10-27 03:33:16,253 - pivot_test - INFO - 使用找到的文件：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:33:16,253 - create_product_pivot - INFO - 初始化商品透视表生成器，基础目录：d:\桌面\商品信息智能解析系统\outputs
+2025-10-27 03:33:16,254 - create_product_pivot - INFO - 为指定文件创建透视表：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:33:16,272 - create_product_pivot - INFO - 成功加载工作簿：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx
+2025-10-27 03:33:16,272 - create_product_pivot - INFO - 找到数据源工作表：Sheet1
+2025-10-27 03:33:16,273 - create_product_pivot - INFO - 删除已存在的透视表工作表：商品数据透视表
+2025-10-27 03:33:16,340 - create_product_pivot - INFO - 透视表已成功创建并保存到：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx（工作表：商品数据透视表）
+2025-10-27 03:33:16,341 - pivot_test - INFO - 单个文件测试成功：d:\桌面\商品信息智能解析系统\outputs\test_pivot_table.xlsx

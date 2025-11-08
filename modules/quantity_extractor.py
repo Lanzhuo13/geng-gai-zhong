@@ -281,9 +281,13 @@ def extract_quantities(df: pd.DataFrame, error_handler: ErrorAggregator) -> pd.D
                 error_handler.log("QuantityExtractor", orig_row, 
                                f"数量冲突: 规格提取值:{row['规格提取数量']} vs 独立列值:{row['独立列数量']}")
     
-    # 11. 空值处理：NaN或None转为0
-    # 确保所有数量值都有有效数值，空值转为0
-    df['数量'] = df['数量'].fillna(0)
+    # 11. 统一设置数字格式
+    # 确保所有数量值都是数值类型，统一格式便于后续处理
+    df['数量'] = pd.to_numeric(df['数量'], errors='coerce')
+    
+    # 12. 空值处理：保留NaN，不强制填充0
+    # 只在确实无法提取数量时保留空值，避免错误汇总
+    # df['数量'] = df['数量'].fillna(0)  # 注释掉强制填充0的逻辑
     
     # 12. 记录提取结果统计
     # 统计各种提取方式的数量，便于调试和监控

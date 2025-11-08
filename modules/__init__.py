@@ -9,8 +9,5 @@ from . import excel_validator
 from . import data_merger
 from .error_handler import ErrorAggregator
 
-# 导入透视表模块
-from .pivot_table_module import PivotTableModule, PivotConfig, ValueFieldConfig
-
-# 导入透视表模块
-from .pivot_table_module import PivotTableModule, PivotConfig, ValueFieldConfig
+# 导入透视表生成器模块
+from .pivot_table_generator import StaticPivotTableGenerator, create_simple_pivot_table

@@ -1,0 +1,97 @@
+2025-10-27 03:12:53,623 - ResultPivotGenerator - INFO - 开始执行解析结果数据透视表生成器
+2025-10-27 03:12:53,626 - ResultPivotGenerator - INFO - 找到 14 个解析结果文件
+2025-10-27 03:12:53,627 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230240.xlsx
+2025-10-27 03:12:53,668 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230240.xlsx, 共 1 行数据
+2025-10-27 03:12:53,689 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (0, 0)
+2025-10-27 03:12:53,717 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230240_透视表_20251027_031253.xlsx
+2025-10-27 03:12:53,718 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230240.xlsx 处理完成
+2025-10-27 03:12:53,718 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230243.xlsx
+2025-10-27 03:12:53,727 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230243.xlsx, 共 1 行数据
+2025-10-27 03:12:53,744 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (0, 0)
+2025-10-27 03:12:53,767 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230243_透视表_20251027_031253.xlsx
+2025-10-27 03:12:53,768 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230243.xlsx 处理完成
+2025-10-27 03:12:53,768 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230245.xlsx
+2025-10-27 03:12:53,777 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230245.xlsx, 共 1 行数据
+2025-10-27 03:12:53,797 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (0, 0)
+2025-10-27 03:12:53,817 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230245_透视表_20251027_031253.xlsx
+2025-10-27 03:12:53,818 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230245.xlsx 处理完成
+2025-10-27 03:12:53,818 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230249.xlsx
+2025-10-27 03:12:53,827 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230249.xlsx, 共 1 行数据
+2025-10-27 03:12:53,840 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (0, 0)
+2025-10-27 03:12:53,863 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230249_透视表_20251027_031253.xlsx
+2025-10-27 03:12:53,863 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230249.xlsx 处理完成
+2025-10-27 03:12:53,864 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230251.xlsx
+2025-10-27 03:12:53,873 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230251.xlsx, 共 1 行数据
+2025-10-27 03:12:53,886 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (0, 0)
+2025-10-27 03:12:53,902 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230251_透视表_20251027_031253.xlsx
+2025-10-27 03:12:53,903 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230251.xlsx 处理完成
+2025-10-27 03:12:53,903 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230252.xlsx
+2025-10-27 03:12:53,920 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230252.xlsx, 共 1 行数据
+2025-10-27 03:12:53,933 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (0, 0)
+2025-10-27 03:12:53,949 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230252_透视表_20251027_031253.xlsx
+2025-10-27 03:12:53,950 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230252.xlsx 处理完成
+2025-10-27 03:12:53,950 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10230308.xlsx
+2025-10-27 03:12:53,969 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10230308.xlsx, 共 66 行数据
+2025-10-27 03:12:53,999 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (14, 9)
+2025-10-27 03:12:54,053 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10230308_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,053 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10230308.xlsx 处理完成
+2025-10-27 03:12:54,053 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10232157.xlsx
+2025-10-27 03:12:54,068 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10232157.xlsx, 共 37 行数据
+2025-10-27 03:12:54,096 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (9, 8)
+2025-10-27 03:12:54,135 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10232157_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,135 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10232157.xlsx 处理完成
+2025-10-27 03:12:54,136 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10232308.xlsx
+2025-10-27 03:12:54,150 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10232308.xlsx, 共 37 行数据
+2025-10-27 03:12:54,174 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (9, 8)
+2025-10-27 03:12:54,209 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10232308_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,209 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10232308.xlsx 处理完成
+2025-10-27 03:12:54,210 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10232340.xlsx
+2025-10-27 03:12:54,225 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10232340.xlsx, 共 64 行数据
+2025-10-27 03:12:54,250 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (13, 9)
+2025-10-27 03:12:54,294 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10232340_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,294 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10232340.xlsx 处理完成
+2025-10-27 03:12:54,295 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10240021.xlsx
+2025-10-27 03:12:54,313 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10240021.xlsx, 共 64 行数据
+2025-10-27 03:12:54,338 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (13, 9)
+2025-10-27 03:12:54,393 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10240021_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,394 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10240021.xlsx 处理完成
+2025-10-27 03:12:54,394 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10240022.xlsx
+2025-10-27 03:12:54,423 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10240022.xlsx, 共 39 行数据
+2025-10-27 03:12:54,448 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (11, 8)
+2025-10-27 03:12:54,496 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10240022_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,497 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10240022.xlsx 处理完成
+2025-10-27 03:12:54,497 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10250242.xlsx
+2025-10-27 03:12:54,510 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10250242.xlsx, 共 37 行数据
+2025-10-27 03:12:54,534 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (11, 8)
+2025-10-27 03:12:54,572 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10250242_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,573 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10250242.xlsx 处理完成
+2025-10-27 03:12:54,573 - ResultPivotGenerator - INFO - 开始处理文件: outputs\解析结果_10250338.xlsx
+2025-10-27 03:12:54,592 - ResultPivotGenerator - INFO - 成功加载文件: outputs\解析结果_10250338.xlsx, 共 37 行数据
+2025-10-27 03:12:54,616 - ResultPivotGenerator - INFO - 成功创建透视表，形状: (11, 8)
+2025-10-27 03:12:54,658 - ResultPivotGenerator - INFO - 成功保存透视表到: outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,659 - ResultPivotGenerator - INFO - 文件 outputs\解析结果_10250338.xlsx 处理完成
+2025-10-27 03:12:54,659 - ResultPivotGenerator - INFO - 所有文件处理完成，成功生成 14 个透视表
+2025-10-27 03:12:54,659 - ResultPivotGenerator - INFO - 成功生成以下透视表文件:
+2025-10-27 03:12:54,660 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230240_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,660 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230243_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,660 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230245_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,660 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230249_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,661 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230251_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,661 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230252_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,661 - ResultPivotGenerator - INFO -   - outputs\解析结果_10230308_透视表_20251027_031253.xlsx
+2025-10-27 03:12:54,661 - ResultPivotGenerator - INFO -   - outputs\解析结果_10232157_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,662 - ResultPivotGenerator - INFO -   - outputs\解析结果_10232308_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,662 - ResultPivotGenerator - INFO -   - outputs\解析结果_10232340_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,662 - ResultPivotGenerator - INFO -   - outputs\解析结果_10240021_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,662 - ResultPivotGenerator - INFO -   - outputs\解析结果_10240022_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,663 - ResultPivotGenerator - INFO -   - outputs\解析结果_10250242_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,663 - ResultPivotGenerator - INFO -   - outputs\解析结果_10250338_透视表_20251027_031254.xlsx
+2025-10-27 03:12:54,663 - ResultPivotGenerator - INFO - 
+已完成所有需求功能:
+2025-10-27 03:12:54,663 - ResultPivotGenerator - INFO - 1. 备注筛选器 - ✓
+2025-10-27 03:12:54,664 - ResultPivotGenerator - INFO - 2. 行标签为类型、图案、颜色 - ✓
+2025-10-27 03:12:54,664 - ResultPivotGenerator - INFO - 3. 列标签为规格，并按照代码规则排序 - ✓
+2025-10-27 03:12:54,664 - ResultPivotGenerator - INFO - 4. 值为数量求和 - ✓
+2025-10-27 03:12:54,664 - ResultPivotGenerator - INFO - 5. 以报表形式显示 - ✓
+2025-10-27 03:12:54,665 - ResultPivotGenerator - INFO - 6. 文字垂直、水平居中 - ✓
+2025-10-27 03:12:54,665 - ResultPivotGenerator - INFO - 程序执行结束

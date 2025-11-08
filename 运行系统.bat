@@ -34,5 +34,15 @@ echo ====================================
 echo   处理完成！
 echo ====================================
 echo 结果文件保存在 outputs 文件夹中
+
+rem 查找并打开最新的Excel文件
+for /f "delims=" %%i in ('dir /b /o-d "outputs\*.xlsx" 2^>nul') do (
+    echo 正在打开最新生成的文件: %%i
+    start "" "outputs\%%i"
+    goto :file_opened
+)
+
+:file_opened
+echo.
 echo 按任意键退出...
 pause >nul

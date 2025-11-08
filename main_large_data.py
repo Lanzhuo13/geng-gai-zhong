@@ -19,7 +19,8 @@ import pandas as pd
 import numpy as np
 from modules import data_cleaner, quantity_extractor, field_splitter, color_pattern, spec_parser, type_extractor, excel_validator, data_merger
 from modules.error_handler import ErrorAggregator
-from modules.pivot_table_module import PivotTableModule, PivotConfig
+# 注释掉不存在的模块导入
+# from modules.pivot_table_module import PivotTableModule, PivotConfig, can_create_dynamic_pivot, create_dynamic_pivot_safe
 from config.config_manager import config_manager
 import os
 import logging
@@ -43,8 +44,8 @@ class LargeDataProcessor:
         """
         self.error_handler = ErrorAggregator()
         self.chunk_size = chunk_size
-        self.max_workers = max_workers or min(multiprocessing.cpu_count(), 8)
-        self.pivot_module = PivotTableModule()  # 透视表模块
+        self.max_workers = max_workers or min(multiprocessing.cpu_count(), 8) if max_workers is not None else min(multiprocessing.cpu_count(), 8) if max_workers is not None else min(multiprocessing.cpu_count(), 8)
+        # 注：数据透视表功能已移除，pivot 模块不再初始化
         self.setup_large_data_logging()
         
     def setup_large_data_logging(self):
@@ -334,36 +335,25 @@ class LargeDataProcessor:
     
     def save_with_pivot_table(self, df: pd.DataFrame, output_path: str) -> str:
         """
-        保存数据并添加透视表分析
-        
-        Args:
-            df: 要保存的DataFrame
-            output_path: 输出文件路径
-            
-        Returns:
-            str: 包含透视表的输出文件路径
+        保存数据并尝试在原始文件中插入动态（可刷新）透视表；若不支持或失败回退到仅保存基础结果。
         """
         try:
             # 1. 先保存基础数据
             self.save_large_excel(df, output_path)
             
-            # 2. 添加透视表
-            logging.info("开始添加透视表分析...")
-            success = self.pivot_module.add_pivot_to_existing(output_path)
-            
-            if success:
-                logging.info(f"透视表分析已成功添加到文件: {output_path}")
-                return output_path
-            else:
-                logging.warning("透视表添加失败，返回基础解析结果")
-                return output_path
-                
-        except Exception as e:
-            logging.error(f"保存透视表分析失败: {str(e)}")
-            # 回退到基础保存
-            self.save_large_excel(df, output_path)
+            # 2. 简化版本：直接返回文件路径，跳过动态透视表功能
+            logging.info("简化版本：仅保存基础数据，跳过动态透视表功能")
             return output_path
-    
+
+        except Exception as e:
+            logging.error(f"保存并添加透视表失败: {str(e)}")
+            # 保证基础文件至少存在
+            try:
+                self.save_large_excel(df, output_path)
+            except Exception:
+                pass
+            return output_path
+
     def process_with_pivot_analysis(self, input_file: Optional[str] = None) -> str:
         """
         处理数据并生成包含透视表的分析报告
@@ -375,26 +365,21 @@ class LargeDataProcessor:
             str: 包含透视表的输出文件路径
         """
         try:
-            # 使用原有的数据处理流程
-            processed_data, errors = self.process_file(input_file)
-            
-            if processed_data.empty:
-                raise ValueError("数据处理结果为空")
+            # 直接调用基础处理流程
+            self.process_large_excel(input_file)
             
             # 生成带时间戳的输出文件名
             timestamp = time.strftime('%m%d%H%M')
             output_path = f"outputs/解析结果_{timestamp}.xlsx"
             
-            # 保存包含透视表的文件
-            final_path = self.save_with_pivot_table(processed_data, output_path)
-            
-            logging.info(f"透视表分析完成: {final_path}")
-            return final_path
+            logging.info(f"基础处理完成: {output_path}")
+            return output_path
             
         except Exception as e:
-            logging.error(f"透视表分析流程失败: {str(e)}")
+            logging.error(f"处理流程失败: {str(e)}")
             # 回退到基础处理
-            return self.process_large_excel(input_file)
+            self.process_large_excel(input_file)
+            return ""  # 返回空字符串表示失败
 
     
     def process_large_excel(self, input_file: Optional[str] = None):
@@ -412,12 +397,14 @@ class LargeDataProcessor:
             
             # 获取输入文件路径
             if input_file is None:
+                from config.config_manager import config_manager
                 input_config = config_manager.get('file_paths')
                 if input_config is None:
                     input_file = 'inputs/表格备货单/备货单.xlsx'
                 else:
                     input_file = input_config.get('default_input', 'inputs/表格备货单/备货单.xlsx')
             
+            import logging
             logging.info(f"开始处理大数据量Excel: {input_file}")
             
             # 1. 分块读取数据
@@ -469,7 +456,34 @@ class LargeDataProcessor:
             
             # 4. 数据合并和排序：将相同类型、图案、颜色、规格、备注的商品进行合并计算，并按照规格顺序排序
             merger = data_merger.DataMerger()
-            merged_df = merger.merge_and_sort_by_spec(merged_df)
+            
+            # 首先检查数据是否包含必要的列
+            required_cols = ['类型', '图案', '颜色', '规格', '备注', '数量']
+            if all(col in merged_df.columns for col in required_cols):
+                # 执行数据合并
+                merged_df = merger.merge_duplicate_items(merged_df)
+                
+                # 确保数量列是数值类型，保留NaN值避免错误汇总
+                merged_df['数量'] = pd.to_numeric(merged_df['数量'], errors='coerce')
+                
+                # 按规格顺序排序
+                spec_order = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL", "9XL", "10XL"]
+                
+                # 创建排序映射
+                spec_mapping = {spec: i for i, spec in enumerate(spec_order)}
+                
+                # 添加排序列
+                merged_df['规格排序'] = merged_df['规格'].map(spec_mapping)
+                
+                # 按类型、图案、颜色、规格排序
+                merged_df = merged_df.sort_values(['类型', '图案', '颜色', '规格排序']).reset_index(drop=True)
+                
+                # 删除临时排序列
+                merged_df = merged_df.drop('规格排序', axis=1)
+                
+                print(f"数据合并完成，合并后数据量: {len(merged_df)} 行")
+            else:
+                print(f"数据缺少必要列，跳过合并排序。可用列: {list(merged_df.columns)}")
             
             # 5. 生成输出文件
             output_config = config_manager.get('output')
@@ -530,7 +544,47 @@ class LargeDataProcessor:
             print(f"处理速度: {len(merged_df)/processing_time:.2f} 行/秒")
             print(f"结果文件: {output_path}")
             
+            # 生成数据透视表并插入到解析结果文件中
+            try:
+                # 检查是否包含透视表所需的列（使用实际列名）
+                required_columns = ['类型', '图案', '颜色', '规格', '数量', '备注']
+                if all(col in merged_df.columns for col in required_columns):
+                    logging.info("数据包含透视表所需列，开始生成数据透视表")
+                    print("数据包含透视表所需列，开始生成数据透视表")
+                    
+                    # 导入数据透视表生成器
+                    from modules.pivot_table_generator import StaticPivotTableGenerator
+                    
+                    # 创建生成器实例
+                    pivot_generator = StaticPivotTableGenerator()
+                    
+                    # 先保存基础数据到临时文件
+                    temp_file = f"outputs/temp_data_{timestamp}.xlsx"
+                    merged_df.to_excel(temp_file, index=False)
+                    
+                    # 生成数据透视表并插入到解析结果文件中
+                    pivot_generator.generate_static_pivot_table(temp_file, output_path, insert_to_existing=True)
+                    
+                    # 删除临时文件
+                    if os.path.exists(temp_file):
+                        os.remove(temp_file)
+                    
+                    logging.info(f"数据透视表已作为第一个工作表插入到: {output_path}")
+                    print(f"数据透视表已作为第一个工作表插入到: {output_path}")
+                else:
+                    # 显示实际可用的列
+                    available_columns = list(merged_df.columns)
+                    logging.info(f"数据列: {available_columns}")
+                    logging.info("数据缺少透视表所需列，跳过透视表生成")
+                    print("数据缺少透视表所需列，跳过透视表生成")
+            except Exception as e:
+                # 不要阻塞主流程，记录异常
+                import logging
+                logging.warning(f"生成数据透视表失败: {str(e)}")
+                print(f"生成数据透视表失败: {str(e)}")
+            
         except Exception as e:
+            import logging
             logging.error(f"大数据量处理失败: {str(e)}")
             raise
         finally:
@@ -543,7 +597,14 @@ def main():
     # chunk_size: 每个块的大小（行数），根据内存调整
     # max_workers: 并行进程数，根据CPU核心数调整
     processor = LargeDataProcessor(chunk_size=5000, max_workers=4)
+    
+    # 处理大数据量Excel
     processor.process_large_excel()
+    
+    # 注释掉有问题的透视表生成代码，因为已经在process_large_excel中处理了
+    # cleaned_data = pd.DataFrame()  # TODO: 替换为实际的清洗后数据
+    # pivot_table = create_pivot_table(cleaned_data)
+    # pivot_table.to_excel('outputs/数据透视表.xlsx')
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,29 @@
+2025-10-28 23:01:41,906 - root - INFO - 配置中心初始化完成，已加载 10 个配置项
+2025-10-28 23:01:42,082 - DynamicPivotGenerator - INFO - 测试数据已创建: inputs\测试数据.xlsx
+2025-10-28 23:01:42,083 - DynamicPivotGenerator - INFO - 数据预处理完成
+2025-10-28 23:01:42,084 - DynamicPivotGenerator - INFO - 加载文件: inputs\测试数据.xlsx
+2025-10-28 23:01:42,140 - DynamicPivotGenerator - INFO - 自动选择工作表: 解析数据
+2025-10-28 23:01:42,140 - DynamicPivotGenerator - INFO - 成功加载 19 行数据，包含 6 列
+2025-10-28 23:01:42,142 - DynamicPivotGenerator - INFO - 数据预处理完成
+2025-10-28 23:01:42,144 - DynamicPivotGenerator - INFO - 创建数据整理工作表并放在第一个位置
+2025-10-28 23:01:42,152 - DynamicPivotGenerator - INFO - 数据已转换为表格格式，支持筛选和排序
+2025-10-28 23:01:42,153 - DynamicPivotGenerator - INFO - 数据整理工作表创建成功
+2025-10-28 23:01:42,154 - DynamicPivotGenerator - INFO - 创建透视表工作表
+2025-10-28 23:01:42,154 - DynamicPivotGenerator - INFO - 数据源范围: 数据整理!A1:F22
+2025-10-28 23:01:42,192 - DynamicPivotGenerator - INFO - 动态透视表创建成功
+2025-10-28 23:01:42,215 - DynamicPivotGenerator - INFO - 文件已保存: D:\桌面\商品信息智能解析系统\outputs\商品动态数据透视表_20251028_230142.xlsx
+2025-10-30 01:37:07,317 - root - INFO - 配置中心初始化完成，已加载 10 个配置项
+2025-10-30 01:37:07,394 - DynamicPivotGenerator - INFO - 测试数据已创建: inputs\测试数据.xlsx
+2025-10-30 01:37:07,396 - DynamicPivotGenerator - INFO - 数据预处理完成
+2025-10-30 01:37:07,396 - DynamicPivotGenerator - INFO - 加载文件: inputs\测试数据.xlsx
+2025-10-30 01:37:07,443 - DynamicPivotGenerator - INFO - 自动选择工作表: 解析数据
+2025-10-30 01:37:07,443 - DynamicPivotGenerator - INFO - 成功加载 19 行数据，包含 6 列
+2025-10-30 01:37:07,444 - DynamicPivotGenerator - INFO - 数据预处理完成
+2025-10-30 01:37:07,447 - DynamicPivotGenerator - INFO - 创建数据整理工作表并放在第一个位置
+2025-10-30 01:37:07,455 - DynamicPivotGenerator - INFO - 数据已转换为表格格式，支持筛选和排序
+2025-10-30 01:37:07,456 - DynamicPivotGenerator - INFO - 数据整理工作表创建成功
+2025-10-30 01:37:07,476 - DynamicPivotGenerator - ERROR - 创建动态透视表失败: Append mode is not supported with xlsxwriter!
+2025-10-30 01:37:07,476 - DynamicPivotGenerator - INFO - 尝试使用备用方法创建透视表...
+2025-10-30 01:37:07,477 - DynamicPivotGenerator - INFO - 创建备用透视表工作表
+2025-10-30 01:37:07,477 - DynamicPivotGenerator - INFO - 数据源范围: 数据整理!A1:F22
+2025-10-30 01:37:07,535 - DynamicPivotGenerator - INFO - 备用透视表创建成功，文件已保存: d:\桌面\商品信息智能解析系统\outputs\商品动态数据透视表_20251030_013707.xlsx

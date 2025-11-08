@@ -1,0 +1,10 @@
+2025-10-28 21:10:31,769 - DataOrganizerCreator - INFO - 开始处理文件: inputs\test.xlsx
+2025-10-28 21:10:31,776 - DataOrganizerCreator - WARNING - 未找到'解析数据'工作表，使用第一个工作表: Sheet1
+2025-10-28 21:10:31,814 - DataOrganizerCreator - ERROR - 保存工作簿失败: <class 'openpyxl.packaging.workbook.WorkbookPackage'>.calcPr should be <class 'openpyxl.workbook.properties.CalcProperties'> but value is <class 'str'>
+2025-10-28 21:11:05,772 - DataOrganizerCreator - INFO - 开始处理文件: inputs\test.xlsx
+2025-10-28 21:11:05,774 - DataOrganizerCreator - ERROR - 加载工作簿失败: "There is no item named '[Content_Types].xml' in the archive"
+2025-10-28 21:11:37,420 - DataOrganizerCreator - INFO - 开始处理文件: inputs\复合样本.xlsx
+2025-10-28 21:11:37,716 - DataOrganizerCreator - WARNING - 未找到'解析数据'工作表，使用第一个工作表: Sheet1
+2025-10-28 21:11:38,326 - DataOrganizerCreator - INFO - 文件处理完成，耗时: 0.91秒 - inputs\复合样本.xlsx
+2025-10-28 22:55:54,817 - DataOrganizerCreator - INFO - 开始处理文件: 解析结果_10240022.xlsx
+2025-10-28 22:55:54,899 - DataOrganizerCreator - INFO - 文件处理完成，耗时: 0.08秒 - 解析结果_10240022.xlsx
