@@ -19,7 +19,6 @@ import pandas as pd
 import numpy as np
 from modules import data_cleaner, quantity_extractor, field_splitter, color_pattern, spec_parser, type_extractor, excel_validator, data_merger
 from modules.error_handler import ErrorAggregator
-from modules.pivot_table_module import PivotTableModule, PivotConfig
 from config.config_manager import config_manager
 import os
 import logging
@@ -44,7 +43,6 @@ class LargeDataProcessor:
         self.error_handler = ErrorAggregator()
         self.chunk_size = chunk_size
         self.max_workers = max_workers or min(multiprocessing.cpu_count(), 8)
-        self.pivot_module = PivotTableModule()  # 透视表模块
         self.setup_large_data_logging()
         
     def setup_large_data_logging(self):
@@ -332,69 +330,7 @@ class LargeDataProcessor:
             logging.error(f"Excel保存失败: {str(e)}")
             raise
     
-    def save_with_pivot_table(self, df: pd.DataFrame, output_path: str) -> str:
-        """
-        保存数据并添加透视表分析
-        
-        Args:
-            df: 要保存的DataFrame
-            output_path: 输出文件路径
-            
-        Returns:
-            str: 包含透视表的输出文件路径
-        """
-        try:
-            # 1. 先保存基础数据
-            self.save_large_excel(df, output_path)
-            
-            # 2. 添加透视表
-            logging.info("开始添加透视表分析...")
-            success = self.pivot_module.add_pivot_to_existing(output_path)
-            
-            if success:
-                logging.info(f"透视表分析已成功添加到文件: {output_path}")
-                return output_path
-            else:
-                logging.warning("透视表添加失败，返回基础解析结果")
-                return output_path
-                
-        except Exception as e:
-            logging.error(f"保存透视表分析失败: {str(e)}")
-            # 回退到基础保存
-            self.save_large_excel(df, output_path)
-            return output_path
-    
-    def process_with_pivot_analysis(self, input_file: Optional[str] = None) -> str:
-        """
-        处理数据并生成包含透视表的分析报告
-        
-        Args:
-            input_file: 输入文件路径，如果为None则使用配置中的路径
-            
-        Returns:
-            str: 包含透视表的输出文件路径
-        """
-        try:
-            # 使用原有的数据处理流程
-            processed_data, errors = self.process_file(input_file)
-            
-            if processed_data.empty:
-                raise ValueError("数据处理结果为空")
-            
-            # 生成带时间戳的输出文件名
-            timestamp = time.strftime('%m%d%H%M')
-            output_path = f"outputs/解析结果_{timestamp}.xlsx"
-            
-            # 保存包含透视表的文件
-            final_path = self.save_with_pivot_table(processed_data, output_path)
-            
-            logging.info(f"透视表分析完成: {final_path}")
-            return final_path
-            
-        except Exception as e:
-            logging.error(f"透视表分析流程失败: {str(e)}")
-            # 回退到基础处理
-            return self.process_large_excel(input_file)
+
 
     
     def process_large_excel(self, input_file: Optional[str] = None):
