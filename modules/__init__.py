@@ -10,7 +10,16 @@ from . import data_merger
 from .error_handler import ErrorAggregator
 
 # 导入透视表模块
-from .pivot_table_module import PivotTableModule, PivotConfig, ValueFieldConfig
-
-# 导入透视表模块
-from .pivot_table_module import PivotTableModule, PivotConfig, ValueFieldConfig
+from .pivot_table_module import PivotTableModule, PivotConfig, ValueFieldConfig, StaticPivotTableGenerator
+# 导入静态透视表系统模块
+from .static_pivot_module import StaticPivotModule
+# 导入优化后的静态数据透视表生成器
+try:
+    from .pivot_table_module.static_pivot_generator import StaticPivotTableGenerator as OptimizedStaticPivotGenerator, PivotConfig as OptimizedPivotConfig, create_pivot_table
+    # 为兼容性提供别名
+    OptimizedPivotGenerator = OptimizedStaticPivotGenerator
+except ImportError:
+    OptimizedStaticPivotGenerator = None
+    OptimizedPivotConfig = None
+    create_pivot_table = None
+    OptimizedPivotGenerator = None

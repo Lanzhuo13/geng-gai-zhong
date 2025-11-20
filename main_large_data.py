@@ -19,7 +19,17 @@ import pandas as pd
 import numpy as np
 from modules import data_cleaner, quantity_extractor, field_splitter, color_pattern, spec_parser, type_extractor, excel_validator, data_merger
 from modules.error_handler import ErrorAggregator
+from modules.pivot_table_module import PivotTableModule
+from modules.static_pivot_module import StaticPivotModule
+from modules.pivot_table_module.static_pivot_generator import StaticPivotTableGenerator as OptimizedPivotGenerator, PivotConfig as OptimizedPivotConfig
 from config.config_manager import config_manager
+from config.pivot_integration_config import get_optimized_config_for_main_program, get_standard_config_for_main_program, setup_pivot_integration, pivot_integration_config
+# 导入统一配置
+try:
+    from config.unified_config import get_config, get_pivot_config
+    UNIFIED_CONFIG_AVAILABLE = True
+except ImportError:
+    UNIFIED_CONFIG_AVAILABLE = False
 import os
 import logging
 import gc
@@ -449,11 +459,133 @@ class LargeDataProcessor:
                 error_df.to_excel(error_path, index=False)
                 logging.warning(f"发现{len(merged_errors)}条错误，详见: {error_path}")
             
-            # 7. 数据解析完成
+            # 7. 自动生成数据透视表（深度集成版）
+            try:
+                # 设置透视表集成
+                setup_pivot_integration()
+                
+                # 检查是否应该自动生成透视表
+                if not pivot_integration_config.should_auto_generate():
+                    print("\n⚠️ 透视表自动生成已禁用")
+                    print("💡 如需启用，请修改配置文件中的auto_generate选项")
+                    return
+                
+                print("\n📊 正在自动生成数据透视表（智能模式）...")
+                
+                # 根据数据特征选择最佳模式
+                data_size = len(merged_df)
+                has_errors = len(merged_errors) > 0
+                recommended_mode = pivot_integration_config.get_best_config_for_data(data_size, has_errors)
+                
+                print(f"🔍 数据分析: 数据量={data_size}行, 是否有错误={has_errors}")
+                print(f"🎯 推荐模式: {recommended_mode}")
+                
+                pivot_generated = False
+                pivot_outputs = []
+                
+                # 根据推荐模式生成透视表
+                if recommended_mode in ["optimized", "both"]:
+                    try:
+                        print("🚀 生成优化版透视表...")
+                        
+                        # 获取优化版配置
+                        optimized_config = get_optimized_config_for_main_program(output_path)
+                        
+                        # 创建优化版生成器
+                        optimized_pivot = OptimizedPivotGenerator(optimized_config)
+                        
+                        # 生成透视表（确保使用绝对路径）
+                        abs_output_path = os.path.abspath(output_path)
+                        pivot_output = optimized_pivot.generate_static_pivot_table(abs_output_path)
+                        
+                        if pivot_output:
+                            pivot_outputs.append(("优化版", pivot_output))
+                            print(f"✅ 优化版数据透视表生成成功: {pivot_output}")
+                            logging.info(f"优化版数据透视表已生成: {pivot_output}")
+                            print("🎯 优化特色: 配置解耦、0值自定义、公式校验、智能排序")
+                            pivot_generated = True
+                        else:
+                            print("❌ 优化版数据透视表生成失败")
+                            logging.warning("优化版数据透视表生成失败")
+                            
+                    except Exception as e:
+                        print(f"❌ 优化版透视表生成异常: {e}")
+                        logging.error(f"优化版数据透视表生成异常: {str(e)}")
+                
+                if recommended_mode in ["standard", "both"]:
+                    try:
+                        print("📊 生成标准版透视表...")
+                        
+                        # 获取标准版配置
+                        standard_config = get_standard_config_for_main_program()
+                        
+                        # 创建标准版生成器
+                        standard_pivot = StaticPivotModule(standard_config)
+                        
+                        # 生成透视表（确保使用绝对路径）
+                        abs_output_path = os.path.abspath(output_path)
+                        pivot_output = standard_pivot.generate_static_pivot_table(abs_output_path)
+                        
+                        if pivot_output:
+                            pivot_outputs.append(("标准版", pivot_output))
+                            print(f"✅ 标准版数据透视表生成成功: {pivot_output}")
+                            logging.info(f"标准版数据透视表已生成: {pivot_output}")
+                            print("🛡️ 标准特色: 稳定可靠、成熟稳定、兼容性好")
+                            pivot_generated = True
+                        else:
+                            print("❌ 标准版数据透视表生成失败")
+                            logging.warning("标准版数据透视表生成失败")
+                            
+                    except Exception as e:
+                        print(f"❌ 标准版透视表生成异常: {e}")
+                        logging.error(f"标准版数据透视表生成异常: {str(e)}")
+                
+                # 输出生成结果
+                if pivot_generated:
+                    print(f"\n🎉 数据透视表生成完成！共生成 {len(pivot_outputs)} 个文件:")
+                    for mode_name, file_path in pivot_outputs:
+                        print(f"   {mode_name}: {os.path.basename(file_path)}")
+                    
+                    # 自动打开第一个生成的文件
+                    if pivot_integration_config.integration_options.get('auto_open', True) and pivot_outputs:
+                        first_file = pivot_outputs[0][1]
+                        try:
+                            import subprocess
+                            import platform
+                            system = platform.system()
+                            
+                            if system == 'Windows':
+                                os.startfile(first_file)
+                            elif system == 'Darwin':  # macOS
+                                subprocess.run(['open', first_file], check=True)
+                            elif system == 'Linux':
+                                subprocess.run(['xdg-open', first_file], check=True)
+                            
+                            print(f"📂 已自动打开: {os.path.basename(first_file)}")
+                        except Exception as e:
+                            print(f"⚠️ 自动打开失败: {e}")
+                            print(f"💡 请手动打开: {first_file}")
+                    
+                else:
+                    print("❌ 所有透视表模式都生成失败")
+                    logging.error("所有数据透视表模式生成失败")
+                    print("⚠️ 数据解析已完成，但透视表生成失败。您可以手动运行透视表工具。")
+                    
+            except Exception as e:
+                print(f"❌ 透视表集成生成时出错: {e}")
+                logging.warning(f"透视表集成生成失败: {str(e)}")
+                print("💡 建议检查:")
+                print("   1) 数据格式是否正确（是否包含所需列）")
+                print("   2) 是否存在文件权限问题")
+                print("   3) Excel文件是否被其他程序占用")
+                print("   4) 系统是否安装了必要的依赖库")
+                print("   5) 尝试单独运行透视表工具测试")
+            
+            # 8. 数据解析完成
             logging.info("数据解析完成")
             print("数据解析完成")
             
-            # 7. 性能统计
+            # 8. 性能统计
             end_time = time.time()
             processing_time = end_time - start_time
             logging.info(f"大数据量处理完成! 总耗时: {processing_time:.2f}秒")

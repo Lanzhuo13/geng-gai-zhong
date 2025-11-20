@@ -1,0 +1,142 @@
+{
+  "pivot": {
+    "data_structure": {
+      "required_cols": [
+        "类型",
+        "图案",
+        "颜色",
+        "规格",
+        "数量",
+        "备注"
+      ],
+      "row_groups": [
+        "类型",
+        "图案",
+        "颜色"
+      ],
+      "col_group": "规格",
+      "agg_field": "数量",
+      "agg_func": "sum"
+    },
+    "spec_order": {
+      "defined": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL",
+        "6XL",
+        "7XL",
+        "8XL",
+        "9XL",
+        "10XL"
+      ],
+      "undefined_position": "last"
+    },
+    "value_display": {
+      "zero_display": "",
+      "null_display": "无",
+      "negative_display": null
+    },
+    "integration": {
+      "default_mode": "optimized",
+      "auto_generate": true,
+      "error_fallback": true,
+      "log_details": true,
+      "smart_mode_selection": true
+    },
+    "output": {
+      "pivot_sheet": "数据透视表",
+      "data_sheet": "原始数据",
+      "title": "产品数据透视表",
+      "timestamp_format": "%m%d%H%M",
+      "overwrite": false,
+      "auto_open": true,
+      "auto_adjust_columns": true
+    },
+    "column_width": {
+      "auto_adjust": true,
+      "target_columns": [
+        "类型",
+        "图案",
+        "颜色"
+      ],
+      "min_width": 8,
+      "max_width": 20,
+      "chinese_char_multiplier": 1.5,
+      "sample_rows": 50,
+      "standard_widths": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        25
+      ]
+    }
+  },
+  "data": {
+    "input": {
+      "default_folder": "inputs",
+      "supported_formats": [
+        ".xlsx",
+        ".xls"
+      ],
+      "auto_detect_encoding": true,
+      "skip_empty_rows": true,
+      "trim_whitespace": true
+    },
+    "output": {
+      "default_folder": "outputs",
+      "backup_folder": "backup",
+      "auto_create_folders": true,
+      "save_to_original": true,
+      "create_independent_file": true
+    },
+    "processing": {
+      "merge_duplicates": true,
+      "sort_by_spec": true,
+      "calculate_totals": true,
+      "error_correction": true,
+      "data_validation": true,
+      "large_data_threshold": 1000
+    },
+    "error_handling": {
+      "continue_on_error": true,
+      "log_errors": true,
+      "save_error_report": true,
+      "max_errors": 100
+    }
+  },
+  "ui": {
+    "console": {
+      "clear_screen": true,
+      "show_progress": true,
+      "show_statistics": true,
+      "colored_output": true,
+      "pause_on_completion": true
+    },
+    "batch": {
+      "encoding": "utf-8",
+      "chcp_code": "65001",
+      "python_encoding": "utf-8",
+      "auto_fix_encoding": true
+    },
+    "messages": {
+      "welcome": true,
+      "instructions": true,
+      "completion_summary": true,
+      "error_details": true,
+      "file_paths": true
+    }
+  },
+  "system": {
+    "debug": false,
+    "log_level": "INFO"
+  }
+}
